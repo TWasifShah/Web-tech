@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a2e;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            width: 100%;
+            padding: 2px 0;
+            background-color: #1a1a2e;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: right;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            color: #7c4dff;
+        }
+        section {
+            padding: 80px 20px;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile img {
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            
+        }
+
+        .profile h1 {
+            font-size: 48px;
+            color: #fff;
+            margin-top: 20px;
+        }
+
+        .profile h1 span {
+            color: #7c4dff;
+        }
+
+        .profile p {
+            font-size: 18px;
+            color: #b5b5b5;
+            margin-top: 10px;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            background-color: #7c4dff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #5c2bba;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: #2a2a45;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            
+        }
+
+        .about-section .about-content {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            
+        }
+
+        .about-section .info {
+            flex: 1;
+            text-align: left;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            background-color: #1a1a2e;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .experience-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .experience-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin: 0 auto;
+            max-width: 900px;
+            position: relative;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 101%;
+            background-color: #7c4dff;
+
+        }
+
+        .timeline-content {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #b5b5b5;
+        }
+
+        .timeline-content h4 {
+            font-size: 18px;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        .timeline-content ul {
+            list-style-type: none;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .timeline-content ul li {
+            font-size: 16px;
+            color: #b5b5b5;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background-color: #2a2a45;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .skills-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .skills-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .skills-card {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .skills-card h3 {
+            color: #fff;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .skills-card p {
+            font-size: 16px;
+            color: #b5b5b5;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .tag {
+            background-color: #7c4dff;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            background-color: #2a2a45;
+            padding: 50px 0;
+        }
+
+        .projects-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .projects-section .project-list {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            background-color: #333;
+            padding: 10px;
+            width: 30%;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            margin-top: 10px;
+            color: white;
+        }
+
+        .project-card p {
+            color: #b5b5b5;
+            margin-top: 10px;
+        }
+
+        .project-card button {
+            background-color: #7c4dff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .project-card button:hover {
+            background-color: #5c2bba;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: #1a1a2e;
+            padding: 50px 0;
+        }
+
+        .contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .contact-form button {
+            background-color: #7c4dff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background-color: #5c2bba;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 16px;
+        }
+        body.light-mode {
+    background-color: #ffffff;
+    color: black;
+}
+
+body.light-mode nav,
+body.light-mode footer {
+    background-color: #ffffff;
+}
+
+body.light-mode .project-card,
+body.light-mode .skills-card,
+body.light-mode .timeline-content {
+    background-color: #f0f0f0;
+    color: black;
+}
+
+/* Button */
+.toggle-btn {
+    margin-right: 20px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: none;
+    background: #7c4dff;
+    color: white;
+    cursor: pointer;
+}
+/* Existing Styles */
+/* Other existing styles remain the same */
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 10px;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    /* Adjust profile image size on mobile */
+    .profile img {
+        width: 150px;
+        height: 150px;
+    }
+
+    /* Adjust buttons for mobile */
+    .buttons {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Adjust section padding and layout */
+    section {
+        padding: 60px 10px;
+    }
+
+    /* Stack about content */
+    .about-section .about-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    /* Stack timeline for experience */
+    .experience-timeline {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Stack skills cards */
+    .skills-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Stack project cards */
+    .project-list {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Small Mobile Devices (max-width: 480px) */
+@media (max-width: 480px) {
+    /* Further adjust profile image */
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Further adjust text sizes */
+    .profile h1 {
+        font-size: 32px;
+    }
+
+    .profile p {
+        font-size: 14px;
+    }
+
+    /* Adjust section titles */
+    .about-section h2, .experience-section h2, .skills-section h2, .projects-section h2, .contact-section h2 {
+        font-size: 28px;
+    }
+
+    .skills-card, .project-card {
+        width: 100%;
+    }
+
+    .skills-card h3 {
+        font-size: 20px;
+    }
+
+    .project-card h3 {
+        font-size: 18px;
+    }
+
+    footer {
+        padding: 10px 0;
+    }
+
+    /* Adjust form input sizes */
+    .contact-form input, .contact-form textarea {
+        padding: 8px;
+    }
+
+    .contact-form button {
+        padding: 8px 15px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <button class="toggle-btn" onclick="toggleMode()">🌙</button>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <div class="profile">
+                <div class="pic">
+                    <img src="3.jpg" alt="Profile Picture">
+                
+                <h1>Hey there, I'm <span>Md. Tanzim Wasif Shah</span></h1>
+                <p>Full-stack developer and aspiring software engineer passionate about building scalable applications and applying machine learning to real-world problems.</p>
+                </div>
+                <div class="buttons">
+                    <a href="#projects"><button class="btn">View Projects</button></a>
+                    <a href="#contact"><button class="btn">Get In Touch</button></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="info">
+                    <p>I'm a passionate full-stack developer and aspiring software engineer focused on building scalable, user-centric applications and leveraging modern technologies to solve real-world problems.</p>
+                    <h3>My Journey</h3>
+                    <p>Growing up in Laredo, Texas, my passion for technology began through high school robotics...</p>
+                    <h3>My Approach</h3>
+                    <p>I approach every project with a focus on clarity, scalability, and impact...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Web devloper Intern</h3>
+                        <p><strong>UTSA Systems Lab</strong> | Dhaka, BD | January 2024 - August 2024</p>
+                        <p>Developed and maintained web applications, focusing on responsive design, performance optimization, and user-friendly interfaces.</p>
+                        <p>Python, JavaScript, HTML, CSS, React, Django</p>
+                        <h4>Key Achievements:</h4>
+                        <ul>
+                            <li>Built and deployed multiple web applications while handling 50+ daily user interactions, ensuring performance and scalability.</li>
+                            <li>Collaborated with a team of 3 developers to design and implement 5+ web features, improving overall user experience and functionality.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <p>I work with a variety of modern technologies and tools to build high-quality applications.</p>
+            <div class="skills-content">
+                <div class="skills-card">
+                    <h3>Frontend</h3>
+                    <p>Technologies</p>
+                    <div class="tags">
+                        <div class="tag">React</div>
+                        <div class="tag">Next.js</div>
+                        <div class="tag">TypeScript</div>
+                        <div class="tag">Tailwind CSS</div>
+                        <div class="tag">Framer Motion</div>
+                    </div>
+                </div>
+                <div class="skills-card">
+                    <h3>Backend</h3>
+                    <p>Technologies</p>
+                    <div class="tags">
+                        <div class="tag">Node.js</div>
+                        <div class="tag">Express</div>
+                        <div class="tag">Python</div>
+                        <div class="tag">Serverless Function</div>
+                        <div class="tag">Rest APIs</div>
+                    </div>
+                </div>
+                <div class="skills-card">
+                    <h3>ML / AI</h3>
+                    <p>Technologies</p>
+                    <div class="tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Pandas</div>
+                        <div class="tag">NumPy</div>
+                        <div class="tag">Matplotlib</div>
+                        <div class="tag">Stable-Baselines3</div>
+                        <div class="tag">MuJoCo</div>
+                        <div class="tag">Reinforcement Learning</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="project-list" id="project-cards"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p>I'm always open to discussing new opportunities and interesting projects. Whether you have a project in mind, want to collaborate, or just want to say hello, I would love to hear from you!</p>
+            <form id="contact-form" class="contact-form">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" placeholder="Message" required></textarea>
+                <button type="submit">Send Message</button>
+                <p id="form-error" style="color: red;"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 Tanzim Wasif Shah. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Dynamic content rendering for Projects
+        const projects = [
+            {
+                title: 'Rfid Attendance System',
+                description: 'Where collect students attendance using digital technology',
+                image: '1.jpg',
+                link: 'https://github.com/TWasifShah?tab=repositories'
+            },
+            {
+                title: 'Hospital Management System',
+                description: 'Using C# language create a application to maintain a hospital',
+                image: '4.jpg',
+                link: 'https://github.com/TWasifShah?tab=repositories'
+            },
+            {
+                title: 'Hotel Management System',
+                description: 'Using Java create a modern days hotel application',
+                image: '2.jpg',
+                link: 'https://github.com/TWasifShah?tab=repositories'
+            }
+        ];
+
+        const projectCards = document.getElementById('project-cards');
+        projects.forEach(project => {
+            const card = document.createElement('div');
+            card.classList.add('project-card');
+            card.innerHTML = `
+                <img src="${project.image}" alt="${project.title}">
+                <h3>${project.title}</h3>
+                <p>${project.description}</p>
+                <button onclick="window.location.href='${project.link}'">View Project</button>
+            `;
+            projectCards.appendChild(card);
+        });
+
+        // Form Validation
+        document.getElementById("contact-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+            let errorMessage = document.getElementById("form-error");
+
+            const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (!name || !email || !message) {
+                errorMessage.textContent = "All fields are required.";
+            } else if (!email.match(emailPattern)) {
+                errorMessage.textContent = "Please enter a valid email.";
+            } else {
+                errorMessage.textContent = "";
+                alert("Message sent successfully!");
+                this.reset();
+            }
+        });
+        function toggleMode() {
+    document.body.classList.toggle("light-mode");
+}
+    </script>
+
+</body>
+
+</html>
